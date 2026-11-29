@@ -86,6 +86,7 @@ int16_t MOVIMIENTO_Get_Joystick_X();
 int16_t MOVIMIENTO_Get_Joystick_Y();
 void MOVIMIENTO_Set_Joystick_X(uint16_t valor);
 void MOVIMIENTO_Set_Joystick_Y(uint16_t valor);
+void MOVIMIENTO_PararMotores();
 
 #endif /* MOVIMIENTO_H */
 

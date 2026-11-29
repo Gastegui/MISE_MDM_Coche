@@ -79,7 +79,6 @@ static void JOYSTICK_Actualizar();
 static inline int16_t JOYSTICK_Conversion(uint16_t original);
 static void JOYSTICK_Convertir_ADCaPWM(int16_t vy, int16_t vx, int16_t omega);
 static void MOVIMIENTO_InitMotores();
-static void MOVIMIENTO_PararMotores();
 static inline void MOVIMIENTO_EntryUart();
 static void MOVIMIENTO_EntryColision();
 
@@ -286,7 +285,7 @@ static void MOVIMIENTO_InitMotores()
  *
  * @details Sets the speed of each motor to zero.
  */
-static void MOVIMIENTO_PararMotores()
+void MOVIMIENTO_PararMotores()
 {
   MOTOR_Update(&motor_superior_izquierda, 0, MOTOR_FORWARD);
   MOTOR_Update(&motor_superior_derecha, 0, MOTOR_FORWARD);

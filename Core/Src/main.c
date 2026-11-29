@@ -121,12 +121,14 @@ void EXTI0_IRQHandler(void)
 /**
  * @brief Reports a task failure and halts normal scheduler operation.
  *
- * @details Sends an error message, turns on the status LED and remains in a
- *          watchdog-serviced loop.
+ * @details Sends an error message, stops the motors, 
+ *          turns on the status LED and 
+ *          remains in a watchdog-serviced loop.
  */
 static void scheduler_error_handler(void)
 {
   char mensaje[] = {"Ha ocurrido un error\r\n"};
+  MOVIMIENTO_PararMotores();
   HAL_UART_Transmit(USART_TO_USE, (uint8_t*)mensaje, strlen(mensaje), HAL_MAX_DELAY);
   GPIOA->ODR |= 1U << 5;
   while(1)
