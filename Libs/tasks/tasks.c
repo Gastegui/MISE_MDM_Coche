@@ -254,8 +254,6 @@ task_retval_t TASK_UART_Rx(void)
         if(move_speed > 100)
           move_speed = 100;
       }
-      else
-        move_speed = 0;
 
       if(MOVIMIENTO_Get_MovimientoEstado() == MOVIMIENTO_UART)
         MOVIMIENTO_UART_CambiarEstado(estado, move_speed * PWM_CONVERSION);
